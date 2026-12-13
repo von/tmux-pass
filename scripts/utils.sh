@@ -25,12 +25,13 @@ is_cmd_exists() {
 
 copy_to_clipboard() {
   # Use 'printf' to properly handle password starting with a dash
+  # Make the password an argument so we handle percent signs correctly
   if [[ "$(uname)" == "Darwin" ]] && is_cmd_exists "pbcopy"; then
-    printf "$1" | pbcopy
+    printf "%s" "$1" | pbcopy
   elif [[ "$(uname)" == "Linux" ]] && is_cmd_exists "xsel"; then
-    printf "$1" | xsel -b
+    printf "%s" "$1" | xsel -b
   elif [[ "$(uname)" == "Linux" ]] && is_cmd_exists "xclip"; then
-    printf "$1" | xclip -i
+    printf "%s" "$1" | xclip -i
   else
     return 1
   fi
